@@ -12,7 +12,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="styles.css">
+    <!-- Critical Inlined Reset Styles (prevents flash of unstyled content) -->
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; background-color: #041f1a; color: #f8fafc; font-family: 'Cairo', system-ui, -apple-system, sans-serif; overflow-x: hidden; }
+      img { max-width: 100%; height: auto; }
+      svg { max-width: 100%; }
+      .icon-sparkle { width: 18px !important; height: 18px !important; min-width: 18px; max-width: 18px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+      .brand-logo { width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0; }
+      @media (max-width: 900px) {
+        .nav-menu:not(.active) { display: none; }
+      }
+    </style>
+
+    <link rel="stylesheet" href="styles.css?v=20261229_1">
     <link rel="icon" type="image/png" href="assets/app_icon.png">
 </head>
 <body>
@@ -21,7 +34,7 @@
     <div class="announcement-bar">
         <div class="container announcement-content">
             <span class="announcement-badge">
-                <svg class="icon-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg class="icon-sparkle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
                 </svg>
                 نسخة التقييم المباشرة v1.3.0
@@ -71,7 +84,7 @@
                     <circle cx="12" cy="12" r="10"/>
                     <path d="M12 8v4l3 3"/>
                 </svg>
-                <span>متاح الآن للأندرويد — مجاناً بالكامل وبدون إعلانات</span>
+                <span>متاح الآن للأندرويد والآيفون — مجاناً بالكامل وبدون إعلانات</span>
             </div>
 
             <h1 class="hero-title animate-fade">
@@ -83,24 +96,28 @@
                 تطبيق <strong>عون</strong> يجمع بين جلال الخط العثماني الأصلي لمجمع الملك فهد، ودقة التفسير الميسّر، والتذكير الذكي بالأوراد والختمات، ومواقيت الصلاة والأذكار مع تجربة استخدام فاخرة صُمّمت لتُعينك على الاستمرار.
             </p>
 
-            <div class="hero-cta animate-fade">
-                <a href="https://github.com/abdulmalikaljunaid/Aoun/releases/download/v1.3.0/aoun_v1.3.0.apk" class="btn btn-primary btn-glow" download>
+            <div class="hero-cta animate-fade" data-cta-group>
+                <a href="https://github.com/abdulmalikaljunaid/Aoun/releases/download/v1.3.0/aoun_v1.3.0.apk" class="btn btn-primary btn-glow" data-platform-cta="android" download>
                     <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                         <polyline points="7 10 12 15 17 10"/>
                         <line x1="12" y1="15" x2="12" y2="3"/>
                     </svg>
                     <div class="btn-text-group">
-                        <span class="btn-main-text">تحميل ملف APK مباشرة</span>
-                        <span class="btn-sub-text">إصدار v1.3.0 الرسمي للأندرويد</span>
+                        <span class="btn-main-text">تحميل للأندرويد — APK v1.3.0</span>
+                        <span class="btn-sub-text">نسخة مباشرة كاملة للأندرويد</span>
                     </div>
                 </a>
 
-                <a href="#features" class="btn btn-secondary">
-                    <span>استكشف كافة المميزات</span>
+                <a href="/app/" class="btn btn-secondary" data-platform-cta="ios">
                     <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                        <line x1="12" y1="18" x2="12.01" y2="18"/>
                     </svg>
+                    <div class="btn-text-group">
+                        <span class="btn-main-text">تثبيت للآيفون (نسخة الويب)</span>
+                        <span class="btn-sub-text">تعمل مباشرة عبر Safari بدون متجر</span>
+                    </div>
                 </a>
             </div>
 
@@ -243,49 +260,128 @@
         <div class="container">
             <div class="section-header text-center">
                 <div class="section-badge">دليل التثبيت السريع</div>
-                <h2 class="section-title">كيفية تثبيت ملف APK على أندرويد</h2>
-                <p class="section-subtitle">خطوات بسيطة وسريعة لتثبيت النسخة المباشرة على هاتفك فوراً</p>
+                <h2 class="section-title">كيفية تثبيت تطبيق عون على جهازك</h2>
+                <p class="section-subtitle">اختر نظام جهازك واتبع الخطوات البسيطة للبدء فوراً</p>
             </div>
 
-            <div class="install-steps-grid">
-                <!-- Step 1 -->
-                <div class="install-step-card">
-                    <div class="step-badge">1</div>
-                    <div class="step-icon-box">
-                        <svg class="step-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                            <polyline points="7 10 12 15 17 10"/>
-                            <line x1="12" y1="15" x2="12" y2="3"/>
-                        </svg>
+            <!-- Platform Tabs Switcher -->
+            <div class="install-tabs" role="tablist" aria-label="اختر نظام التثبيت">
+                <button type="button" class="install-tab-btn active" role="tab" aria-selected="true" data-install-tab="android">
+                    <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>أندرويد (APK)</span>
+                </button>
+                <button type="button" class="install-tab-btn" role="tab" aria-selected="false" data-install-tab="ios">
+                    <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                        <line x1="12" y1="18" x2="12.01" y2="18"/>
+                    </svg>
+                    <span>آيفون (iOS)</span>
+                </button>
+            </div>
+
+            <!-- Android Panel -->
+            <div class="install-panel active" role="tabpanel" data-install-panel="android">
+                <div class="install-steps-grid">
+                    <!-- Step 1 -->
+                    <div class="install-step-card">
+                        <div class="step-badge">1</div>
+                        <div class="step-icon-box">
+                            <svg class="step-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                        </div>
+                        <h3 class="step-title">تحميل الملف</h3>
+                        <p class="step-desc">اضغط على زر "تحميل للأندرويد" أعلاه لتنزيل ملف <strong>aoun_v1.3.0.apk</strong> المباشر على هاتفك.</p>
                     </div>
-                    <h3 class="step-title">تحميل الملف</h3>
-                    <p class="step-desc">اضغط على زر "تحميل التطبيق" أعلاه لتنزيل ملف <strong>aoun_v1.3.0.apk</strong> المباشر على هاتفك.</p>
+
+                    <!-- Step 2 -->
+                    <div class="install-step-card">
+                        <div class="step-badge">2</div>
+                        <div class="step-icon-box">
+                            <svg class="step-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                            </svg>
+                        </div>
+                        <h3 class="step-title">السماح بالتثبيت</h3>
+                        <p class="step-desc">عند فتح الملف، إذا ظهر تحذير التثبيت من مصادر خارجية، اضغط "الإعدادات" وفعّل "السماح من هذا المصدر".</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="install-step-card">
+                        <div class="step-badge">3</div>
+                        <div class="step-icon-box">
+                            <svg class="step-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <h3 class="step-title">تثبيت وبدء الرحلة</h3>
+                        <p class="step-desc">اضغط "تثبيت" وافتح تطبيق عون وابدأ رحلتك القرآنية والروحانية الفاخرة!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- iOS Panel -->
+            <div class="install-panel" role="tabpanel" data-install-panel="ios" hidden>
+                <div class="install-steps-grid">
+                    <!-- iOS Step 1 -->
+                    <div class="install-step-card">
+                        <div class="step-badge">1</div>
+                        <div class="step-icon-box">
+                            <svg class="step-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                            </svg>
+                        </div>
+                        <h3 class="step-title">افتح التطبيق عبر Safari</h3>
+                        <p class="step-desc">اضغط على زر «تثبيت للآيفون» لفتح نسخة عون المباشرة في متصفح سفاري.</p>
+                    </div>
+
+                    <!-- iOS Step 2 -->
+                    <div class="install-step-card">
+                        <div class="step-badge">2</div>
+                        <div class="step-icon-box">
+                            <svg class="step-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                                <polyline points="16 6 12 2 8 6"/>
+                                <line x1="12" y1="2" x2="12" y2="15"/>
+                            </svg>
+                        </div>
+                        <h3 class="step-title">اضغط زر المشاركة (Share)</h3>
+                        <p class="step-desc">اضغط على أيقونة المشاركة الموجودة أسفل شاشة المتصفح.</p>
+                    </div>
+
+                    <!-- iOS Step 3 -->
+                    <div class="install-step-card">
+                        <div class="step-badge">3</div>
+                        <div class="step-icon-box">
+                            <svg class="step-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
+                                <line x1="12" y1="8" x2="12" y2="16"/>
+                                <line x1="8" y1="12" x2="16" y2="12"/>
+                            </svg>
+                        </div>
+                        <h3 class="step-title">أضف للشاشة الرئيسية</h3>
+                        <p class="step-desc">اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen) وسيظهر عون كتطبيق مستقل على جهازك.</p>
+                    </div>
                 </div>
 
-                <!-- Step 2 -->
-                <div class="install-step-card">
-                    <div class="step-badge">2</div>
-                    <div class="step-icon-box">
-                        <svg class="step-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="3"/>
-                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-                        </svg>
-                    </div>
-                    <h3 class="step-title">السماح بالتثبيت</h3>
-                    <p class="step-desc">عند فتح الملف، إذا ظهر تحذير التثبيت من مصادر خارجية، اضغط "الإعدادات" وفعّل "السماح من هذا المصدر".</p>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="install-step-card">
-                    <div class="step-badge">3</div>
-                    <div class="step-icon-box">
-                        <svg class="step-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                            <polyline points="22 4 12 14.01 9 11.01"/>
-                        </svg>
-                    </div>
-                    <h3 class="step-title">تثبيت وبدء الرحلة</h3>
-                    <p class="step-desc">اضغط "تثبيت" وافتح تطبيق عون وابدأ رحلتك القرآنية والروحانية الفاخرة!</p>
+                <div class="install-ios-note">
+                    <svg class="note-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                    <p>
+                        <strong>ملاحظة لمستخدمي الآيفون:</strong> يمكنك استخدام تطبيق عون مجاناً الآن عبر <strong>نسخة الويب (PWA)</strong> حتى إطلاق النسخة الرسمية على متجر App Store. تعمل المميزات الأساسية (المصحف الشريف، التفسير، الورد اليومي، السلسلة، والأذكار) بسلاسة تامة، بينما ستصل تنبيهات الأذان في الخلفية والاهتزازات اللمسية مع نسخة App Store الرسمية.
+                    </p>
                 </div>
             </div>
         </div>
@@ -375,7 +471,7 @@
                         </div>
                     </button>
                     <div class="faq-content">
-                        <p>نسخة الـ APK الحالية هي للتقييم والتجربة النهائية واكتشاف أي ملاحظات فورية. فور اكتمال ملاحظات المستخدمين، سيتم نشر النسخة مباشرة على متجر قوقل بلاي (Google Play) ومتجر آبل (App Store).</p>
+                        <p>يمكن لمستخدمي الآيفون الآن استخدام تطبيق عون كاملاً ومجاناً عبر <strong>نسخة الويب (PWA)</strong> وإضافتها للشاشة الرئيسية حتى إطلاق النسخة الرسمية على متجر App Store، حيث تعمل جميع المميزات الأساسية (المصحف، التفسير، الورد اليومي، السلسلة، الأذكار) بسلاسة تامة، بينما ستصل تنبيهات الأذان في الخلفية والاهتزازات اللمسية مع نسخة App Store الرسمية. أما لمستخدمي أندرويد فتتوفر نسخة APK المباشرة v1.3.0 حالياً ريثما يكتمل النشر الرسمي على Google Play.</p>
                     </div>
                 </div>
 
@@ -421,14 +517,21 @@
                 <h2 class="cta-title">حمّل تطبيق عون الآن وابدأ رحلتك</h2>
                 <p class="cta-subtitle">انضم لألوف المسلمين واستمتع بتجربة قرآنية فريدة ومستمرة — مجاناً بالكامل</p>
 
-                <div class="cta-buttons">
-                    <a href="https://github.com/abdulmalikaljunaid/Aoun/releases/download/v1.3.0/aoun_v1.3.0.apk" class="btn btn-primary btn-glow" download>
+                <div class="cta-buttons" data-cta-group>
+                    <a href="https://github.com/abdulmalikaljunaid/Aoun/releases/download/v1.3.0/aoun_v1.3.0.apk" class="btn btn-primary btn-glow" data-platform-cta="android" download>
                         <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                             <polyline points="7 10 12 15 17 10"/>
                             <line x1="12" y1="15" x2="12" y2="3"/>
                         </svg>
-                        <span>تحميل ملف APK المباشر (v1.3.0)</span>
+                        <span>تحميل للأندرويد — APK v1.3.0</span>
+                    </a>
+                    <a href="/app/" class="btn btn-secondary" data-platform-cta="ios">
+                        <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                            <line x1="12" y1="18" x2="12.01" y2="18"/>
+                        </svg>
+                        <span>تثبيت للآيفون (نسخة الويب)</span>
                     </a>
                 </div>
             </div>
@@ -463,6 +566,6 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261229_1"></script>
 </body>
 </html>
