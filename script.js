@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="download-progress-bar"></div>
                 </div>
                 <p class="download-toast-tip">
-                    تحقق من شريط الإشعارات لمتابعة التحميل. عند ظهور «Google Play للحماية»، اضغط <strong>مزيد من التفاصيل</strong> ثم <strong>التثبيت بدون فحص</strong>.
+                    تحقق من شريط الإشعارات لمتابعة التحميل. عند ظهور «Google Play للحماية»، اضغط <strong>مزيد من التفاصيل</strong> ثم <strong>التثبيت على أي حال</strong>.
                     <a href="${url}" class="download-retry-link" download>إعادة التحميل</a>
                 </p>
             `;
