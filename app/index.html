@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="/app/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="تطبيق عون — المصحف الشريف بالرسم العثماني، التفسير الميسر، الورد اليومي والختمة الذكية، الأذكار، ومواقيت الصلاة.">
+
+  <!-- Viewport & Safe Area for iPhone Notch / Dynamic Island -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+  <!-- iOS PWA Standalone Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="عون">
+  <meta name="theme-color" content="#006D5B">
+
+  <!-- Icons & Manifest -->
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <title>عون — القرآن والذكر</title>
+
+  <style>
+    :root {
+      --aoun-bg: #051A15;
+      --aoun-primary: #006D5B;
+      --aoun-gold: #E6BE3B;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--aoun-bg);
+      overscroll-behavior-y: none;
+      -webkit-overflow-scrolling: touch;
+      -webkit-tap-highlight-color: transparent;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Cairo', 'Segoe UI', sans-serif;
+    }
+
+    /* Prevent accidental text selection / iOS callout on UI controls */
+    flt-glass-pane,
+    button,
+    [role="button"] {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    #aoun-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+               env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+      background: radial-gradient(circle at 50% 30%, #0A2E26 0%, #051A15 72%);
+      color: #FAF9F6;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #aoun-splash.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .aoun-splash-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(230, 190, 59, 0.3);
+    }
+
+    .aoun-splash-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--aoun-gold);
+      margin: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .aoun-splash-status {
+      font-size: 14px;
+      color: rgba(250, 249, 246, 0.78);
+      margin: 0;
+    }
+
+    .aoun-spinner {
+      width: 26px;
+      height: 26px;
+      border: 2.5px solid rgba(230, 190, 59, 0.22);
+      border-top-color: var(--aoun-gold);
+      border-radius: 50%;
+      animation: aoun-spin 0.85s linear infinite;
+    }
+
+    @keyframes aoun-spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="aoun-splash" role="status" aria-live="polite">
+    <img src="icons/Icon-192.png" alt="عون" class="aoun-splash-logo">
+    <p class="aoun-splash-title">عَوْن</p>
+    <div class="aoun-spinner" aria-hidden="true"></div>
+    <p class="aoun-splash-status">جاري تحميل عون...</p>
+  </div>
+
+  <script>
+    (function () {
+      function dismissSplash() {
+        var splash = document.getElementById('aoun-splash');
+        if (!splash || splash.classList.contains('fade-out')) return;
+        splash.classList.add('fade-out');
+        setTimeout(function () {
+          if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+        }, 400);
+      }
+
+      window.addEventListener('flutter-first-frame', dismissSplash, { once: true });
+      // Safety fallback in case event already fired or engine loads slowly
+      setTimeout(dismissSplash, 12000);
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

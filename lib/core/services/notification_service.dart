@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -49,6 +50,7 @@ class NotificationService {
   static bool _timezoneReady = false;
 
   Future<void> initialize() async {
+    if (kIsWeb) return;
     tz.initializeTimeZones();
 
     // Set local timezone to fix notification timing issues
@@ -645,6 +647,7 @@ class NotificationService {
   }
 
   Future<void> scheduleDailyReminder(int hour, int minute) async {
+    if (kIsWeb) return;
     await _notifications.zonedSchedule(
       0, // Notification ID
       'حان وقت الورد اليومي!',
@@ -672,6 +675,7 @@ class NotificationService {
   }
 
   Future<void> scheduleStreakWarning(int currentStreak) async {
+    if (kIsWeb) return;
     // Schedule warning for 10 PM if user hasn't completed Wird
     final now = DateTime.now();
     final warningTime = DateTime(now.year, now.month, now.day, 22, 0);
@@ -705,18 +709,22 @@ class NotificationService {
   }
 
   Future<void> cancelAllNotifications() async {
+    if (kIsWeb) return;
     await _notifications.cancelAll();
   }
 
   Future<void> cancelDailyReminder() async {
+    if (kIsWeb) return;
     await _notifications.cancel(0);
   }
 
   Future<void> cancelStreakWarning() async {
+    if (kIsWeb) return;
     await _notifications.cancel(1);
   }
 
   Future<void> cancelNotification(int id) async {
+    if (kIsWeb) return;
     await _notifications.cancel(id);
   }
 
@@ -1009,6 +1017,7 @@ class NotificationService {
   }
 
   Future<void> scheduleAthkarReminders() async {
+    if (kIsWeb) return;
     // Morning athkar reminder at 6:00 AM
     try {
       await _notifications.zonedSchedule(
@@ -1171,6 +1180,7 @@ class NotificationService {
 
   /// Schedule daily dua reminder notification
   Future<void> scheduleDailyDuaReminder(int hour, int minute) async {
+    if (kIsWeb) return;
     try {
       await _notifications.zonedSchedule(
         250, // Unique ID for daily dua reminder
@@ -1237,6 +1247,7 @@ class NotificationService {
 
   /// Schedule Friday reminder for Al-Kahf surah at 1 PM local time
   Future<void> scheduleFridayAlKahfReminder() async {
+    if (kIsWeb) return;
     try {
       final now = tz.TZDateTime.now(tz.local);
 

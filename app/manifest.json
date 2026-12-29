@@ -1,0 +1,38 @@
+{
+    "name": "عون — القرآن والذكر",
+    "short_name": "عون",
+    "start_url": "/app/",
+    "scope": "/app/",
+    "display": "standalone",
+    "background_color": "#051A15",
+    "theme_color": "#006D5B",
+    "description": "تطبيق عون: المصحف الشريف بالرسم العثماني، التفسير الميسر، الورد اليومي، الأذكار، ومواقيت الصلاة.",
+    "orientation": "portrait-primary",
+    "dir": "rtl",
+    "lang": "ar",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

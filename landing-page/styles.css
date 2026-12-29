@@ -507,6 +507,97 @@ body {
     border-bottom: 1px solid var(--border-subtle);
 }
 
+/* Dual CTA & Smart Device Ordering */
+.cta-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+body.is-ios [data-cta-group] [data-platform-cta="ios"] {
+    order: -1;
+}
+
+/* Installation Guide Platform Tabs */
+.install-tabs {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.4rem;
+    margin: 0 auto 2.5rem;
+    background: rgba(4, 26, 21, 0.75);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+}
+
+.install-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s var(--ease);
+}
+
+.install-tab-btn:hover {
+    color: var(--text-primary);
+}
+
+.install-tab-btn.active {
+    background: linear-gradient(135deg, rgba(6, 95, 70, 0.9) 0%, rgba(4, 120, 87, 0.9) 100%);
+    color: #ffffff;
+    border-color: rgba(52, 211, 153, 0.4);
+    box-shadow: 0 4px 14px rgba(6, 95, 70, 0.35);
+}
+
+.tab-svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.install-panel[hidden] {
+    display: none;
+}
+
+.install-ios-note {
+    margin-top: 2rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 16px;
+    background: rgba(6, 44, 37, 0.6);
+    border: 1px solid var(--border-gold);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.75;
+}
+
+.install-ios-note strong {
+    color: var(--gold-bright);
+}
+
+.note-svg {
+    width: 22px;
+    height: 22px;
+    color: var(--gold-bright);
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+}
+
 .install-steps-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
