@@ -6,8 +6,8 @@
 abstract final class AppInfo {
   static const String appName = 'عون';
 
-  /// Display version, synced with `pubspec.yaml` (`version: 1.4.0+5`).
-  static const String appVersion = '1.4.0';
+  /// Display version, synced with `pubspec.yaml` (`version: 1.4.1+6`).
+  static const String appVersion = '1.4.1';
 
   static const String developerName = 'عبدالملك الجنيد';
 

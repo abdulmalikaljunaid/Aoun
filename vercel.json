@@ -94,7 +94,7 @@
         },
         {
           "key": "Content-Disposition",
-          "value": "attachment; filename=\"aoun_v1.4.0.apk\""
+          "value": "attachment; filename=\"aoun_v1.4.1_arm64.apk\""
         },
         {
           "key": "Cache-Control",
