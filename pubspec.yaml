@@ -1,4 +1,4 @@
-﻿name: quran_connect
+name: quran_connect
 description: "ط¹ظˆظ† - طھط·ط¨ظٹظ‚ ظ…طھظƒط§ظ…ظ„ ظ„ظ‚ط±ط§ط،ط© ط§ظ„ظ‚ط±ط¢ظ† ط§ظ„ظƒط±ظٹظ… ظˆط§ظ„طھظˆط§طµظ„ ظ…ط¹ ط§ظ„ظ…ط¬طھظ…ط¹"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.4.0+5
+version: 1.4.1+6
 
 environment:
   sdk: ^3.7.2

@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   Aoun (عون) — Landing Page Scripts (iOS Detection, Tabs, Accordion)
+   Aoun (عون) — Landing Page Scripts (iOS Detection, Tabs, Download UX, FAQ)
    ════════════════════════════════════════════════════════════════ */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -51,10 +51,57 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Auto-select iOS tab for iPhone/iPad visitors, Android otherwise
     activateInstallTab(isIosDevice ? 'ios' : 'android');
 
-    // 3. FAQ Accordion Toggle Logic
+    // 3. Download Progress Toast & Button Feedback for APK Downloads
+    let toastEl = null;
+    let hideTimer = null;
+
+    const showDownloadToast = (url) => {
+        if (!toastEl) {
+            toastEl = document.createElement('div');
+            toastEl.className = 'download-toast';
+            toastEl.setAttribute('role', 'status');
+            toastEl.setAttribute('aria-live', 'polite');
+            toastEl.innerHTML = `
+                <div class="download-toast-header">
+                    <div class="download-toast-title">
+                        <span class="download-pulse"></span>
+                        <span>جاري تنزيل تطبيق عون (v1.4.1)...</span>
+                    </div>
+                    <button type="button" class="download-toast-close" aria-label="إغلاق">×</button>
+                </div>
+                <div class="download-progress-track">
+                    <div class="download-progress-bar"></div>
+                </div>
+                <p class="download-toast-tip">
+                    تحقق من شريط الإشعارات لمتابعة التحميل. عند ظهور «Google Play للحماية»، اضغط <strong>مزيد من التفاصيل</strong> ثم <strong>التثبيت بدون فحص</strong>.
+                    <a href="${url}" class="download-retry-link" download>إعادة التحميل</a>
+                </p>
+            `;
+            document.body.appendChild(toastEl);
+            toastEl.querySelector('.download-toast-close').addEventListener('click', () => {
+                toastEl.classList.remove('visible');
+            });
+        }
+
+        requestAnimationFrame(() => toastEl.classList.add('visible'));
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+            if (toastEl) toastEl.classList.remove('visible');
+        }, 16000);
+    };
+
+    document.querySelectorAll('[data-apk-download]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const url = btn.getAttribute('href');
+            showDownloadToast(url);
+            btn.classList.add('is-downloading');
+            setTimeout(() => btn.classList.remove('is-downloading'), 3000);
+        });
+    });
+
+    // 4. FAQ Accordion Toggle Logic
     const faqHeaders = document.querySelectorAll('.faq-header');
 
     faqHeaders.forEach(header => {
@@ -80,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 4. Smooth Navbar Scroll & Glass Elevation
+    // 5. Smooth Navbar Scroll & Glass Elevation
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
         if (window.scrollY > 40) {
