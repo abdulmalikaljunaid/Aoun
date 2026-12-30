@@ -7,4 +7,6 @@ Future<void> writeCachedFontBytes(int pageNumber, Uint8List bytes) async {}
 
 Future<int> countCachedFontFiles() async => 0;
 
+Future<Set<int>> listCachedFontPages() async => <int>{};
+
 Future<void> clearCachedFontFiles() async {}

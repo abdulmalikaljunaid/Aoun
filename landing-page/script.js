@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="download-toast-header">
                     <div class="download-toast-title">
                         <span class="download-pulse"></span>
-                        <span>جاري تنزيل تطبيق عون (v1.4.1)...</span>
+                        <span>جاري تنزيل تطبيق عون (v1.4.2)...</span>
                     </div>
                     <button type="button" class="download-toast-close" aria-label="إغلاق">×</button>
                 </div>

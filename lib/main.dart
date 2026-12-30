@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -26,6 +26,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
 import 'package:quran_connect/core/services/preferences_cache_service.dart';
 import 'package:quran_connect/core/services/auth_bootstrap_service.dart';
+import 'package:quran_connect/core/services/qcf_font_service.dart';
 
 // Global navigator key for notifications
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -132,6 +133,13 @@ Future<void> _initializeServicesInBackground(ProviderContainer container) async 
       debugPrint('Web PWA background services initialized successfully');
       return;
     }
+
+    // Silent smart background download of Mushaf QCF2 fonts to permanent disk
+    // cache (last-read page -> Sunan surahs -> Juz Amma -> full Mushaf).
+    final lastReadPage =
+        PreferencesCacheService.instance.prefsSync?.getInt('last_read_page') ??
+        1;
+    unawaited(QCFFontService().startBackgroundSync(priorityPage: lastReadPage));
 
     // Firebase + FCM
     try {

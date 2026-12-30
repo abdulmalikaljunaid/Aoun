@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
@@ -62,19 +61,36 @@ Future<void> writeCachedFontBytes(int pageNumber, Uint8List bytes) async {
 
 /// Counts how many QCF2 page fonts are currently cached on disk.
 Future<int> countCachedFontFiles() async {
+  final pages = await listCachedFontPages();
+  return pages.length;
+}
+
+/// Returns the set of page numbers (1–604) whose valid `.ttf` font files
+/// are already cached on disk.
+Future<Set<int>> listCachedFontPages() async {
+  final pages = <int>{};
   try {
     final dir = await _getFontsDir();
-    if (!await dir.exists()) return 0;
-    var count = 0;
+    if (!await dir.exists()) return pages;
+    final regex = RegExp(r'QCF2(\d{3})\.ttf$');
     await for (final entity in dir.list(followLinks: false)) {
-      if (entity is File && entity.path.endsWith('.ttf')) {
-        count++;
+      if (entity is File) {
+        final match = regex.firstMatch(entity.path);
+        if (match != null) {
+          final length = await entity.length();
+          if (length >= _minValidFontBytes) {
+            final page = int.tryParse(match.group(1)!);
+            if (page != null && page >= 1 && page <= 604) {
+              pages.add(page);
+            }
+          }
+        }
       }
     }
-    return count;
-  } catch (_) {
-    return 0;
+  } catch (e) {
+    debugPrint('QCFFontDiskCache: list failed: $e');
   }
+  return pages;
 }
 
 /// Clears all downloaded QCF2 fonts from disk cache.
