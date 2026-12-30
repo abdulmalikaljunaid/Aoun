@@ -7,18 +7,17 @@ import 'package:quran_connect/core/services/qcf_font_disk_cache.dart';
 
 /// Service to manage King Fahad Complex QCF v2 fonts for each Mushaf page (1–604).
 ///
-/// Architecture for minimal app size (~25–30 MB instead of ~170 MB) with
-/// 100% identical Mushaf typography:
+/// Architecture for minimal APK/IPA size (~39 MB instead of ~167 MB) with
+/// instant zero-spinner reading and 100% identical Mushaf typography:
 /// - Pages 1–2 (`QCF2001.ttf`, `QCF2002.ttf`) are bundled in `pubspec.yaml`
 ///   for instant offline launch (Al-Fatiha & start of Al-Baqarah).
-/// - Pages 3–604 are loaded lazily on demand:
-///   1. Memory check (0 ms if already registered this session).
-///   2. Persistent on-disk cache (`<appSupportDir>/qcf_fonts/`, < 5 ms,
-///      works 100% offline forever once visited).
-///   3. Network download from jsDelivr CDN (with GitHub Raw fallback),
-///      saved atomically to disk and registered via Flutter's [FontLoader].
-/// - Adjacent pages (`page - 2 .. page + 4`) are preloaded silently in the
-///   background so turning pages feels instant.
+/// - On app startup ([startBackgroundSync]), silently downloads the remaining
+///   fonts to permanent disk storage (`<appSupportDir>/qcf_fonts/`) in smart
+///   priority order (Last-read page → Sunan surahs → Juz Amma → Al-Baqarah →
+///   rest of Mushaf) with gentle concurrency and zero RAM bloat.
+/// - Whenever the user actively reads a page ([loadFontForPage]), loads it
+///   immediately (from memory in 0 ms, from disk in < 5 ms, or from CDN) and
+///   preloads neighboring pages (`page - 3 .. page + 6`) into memory.
 class QCFFontService {
   static final QCFFontService _instance = QCFFontService._internal();
   factory QCFFontService() => _instance;
@@ -37,6 +36,8 @@ class QCFFontService {
 
   final Set<int> _loadedPages = <int>{..._bundledPages};
   final Map<int, Future<bool>> _inFlightLoads = <int, Future<bool>>{};
+  final Set<int> _inFlightDiskCaches = <int>{};
+  bool _backgroundSyncRunning = false;
 
   /// Synchronously checks whether [pageNumber]'s font is already registered in memory.
   bool isFontLoaded(int pageNumber) {
@@ -62,6 +63,135 @@ class QCFFontService {
     return 'assets/fonts/QCF2$paddedNumber.ttf';
   }
 
+  /// Starts a silent, resumable background sync that caches all 604 Mushaf
+  /// fonts to disk in smart priority order while the user browses the app.
+  ///
+  /// Safe to call on app startup:
+  /// - No-op on Web (`kIsWeb`).
+  /// - No-op if already running or if all 604 fonts are already cached on disk.
+  /// - Disk-only (does not register all 604 fonts in RAM), keeping memory tiny.
+  Future<void> startBackgroundSync({
+    int? priorityPage,
+    int concurrency = 3,
+  }) async {
+    if (kIsWeb || _backgroundSyncRunning) return;
+    _backgroundSyncRunning = true;
+
+    try {
+      final cachedOnDisk = await listCachedFontPages();
+      final alreadyReady = <int>{..._bundledPages, ...cachedOnDisk};
+      if (alreadyReady.length >= totalPages) {
+        debugPrint('QCFFontService: all $totalPages Mushaf fonts cached offline.');
+        return;
+      }
+
+      final queue = _buildPriorityQueue(
+        alreadyReady: alreadyReady,
+        priorityPage: priorityPage,
+      );
+      if (queue.isEmpty) return;
+
+      debugPrint(
+        'QCFFontService: silent background sync starting for ${queue.length} pages '
+        '(${alreadyReady.length}/$totalPages already ready).',
+      );
+
+      var cursor = 0;
+      Future<void> worker() async {
+        while (true) {
+          if (cursor >= queue.length) return;
+          final page = queue[cursor++];
+          // Yield briefly if user is actively loading a page so foreground reads win.
+          if (_inFlightLoads.isNotEmpty) {
+            await Future<void>.delayed(const Duration(milliseconds: 250));
+          }
+          await _cacheFontToDiskOnly(page);
+        }
+      }
+
+      await Future.wait(List.generate(concurrency, (_) => worker()));
+      debugPrint('QCFFontService: silent background sync pass finished.');
+    } catch (e) {
+      debugPrint('QCFFontService: background sync error (non-fatal): $e');
+    } finally {
+      _backgroundSyncRunning = false;
+    }
+  }
+
+  /// Builds the smart download order:
+  /// 1. User's last-read page + next 15 pages
+  /// 2. All Sunan surahs (Al-Kahf, Al-Mulk, As-Sajdah, Al-Insan, Ar-Rahman,
+  ///    Al-Waqiah, Yasin, Ayat Al-Kursi, end of Al-Baqarah)
+  /// 3. Juz Amma (pages 582–604)
+  /// 4. Start of Mushaf / Al-Baqarah (pages 3–21)
+  /// 5. Remaining pages (1–604)
+  List<int> _buildPriorityQueue({
+    required Set<int> alreadyReady,
+    int? priorityPage,
+  }) {
+    final added = <int>{...alreadyReady};
+    final ordered = <int>[];
+
+    void addPage(int p) {
+      if (p >= 1 && p <= totalPages && added.add(p)) {
+        ordered.add(p);
+      }
+    }
+
+    void addRange(int start, int end) {
+      for (var p = start; p <= end; p++) {
+        addPage(p);
+      }
+    }
+
+    // 1. User's last-read page + surrounding pages
+    if (priorityPage != null && priorityPage >= 1 && priorityPage <= totalPages) {
+      addRange(priorityPage, (priorityPage + 15).clamp(1, totalPages));
+      addRange((priorityPage - 3).clamp(1, totalPages), priorityPage);
+    }
+
+    // 2. Sunan Surahs (frequently opened from Home & Sunan tab)
+    addRange(293, 304); // Al-Kahf
+    addRange(562, 564); // Al-Mulk
+    addRange(415, 417); // As-Sajdah
+    addRange(578, 580); // Al-Insan
+    addRange(531, 537); // Ar-Rahman & Al-Waqiah
+    addRange(440, 445); // Yasin
+    addPage(42);        // Ayat Al-Kursi
+    addPage(49);        // Last 2 ayahs of Al-Baqarah
+
+    // 3. Juz Amma (pages 582–604)
+    addRange(582, 604);
+
+    // 4. Start of Mushaf (Juz 1)
+    addRange(3, 21);
+
+    // 5. All remaining pages sequentially
+    addRange(1, totalPages);
+
+    return ordered;
+  }
+
+  Future<void> _cacheFontToDiskOnly(int pageNumber) async {
+    if (_bundledPages.contains(pageNumber) ||
+        _inFlightDiskCaches.contains(pageNumber)) {
+      return;
+    }
+    _inFlightDiskCaches.add(pageNumber);
+    try {
+      final existing = await readCachedFontBytes(pageNumber);
+      if (existing != null) return;
+      final bytes = await _downloadFontBytes(pageNumber);
+      if (bytes != null) {
+        await writeCachedFontBytes(pageNumber, bytes);
+      }
+    } catch (_) {
+      // Silently ignore — will retry on next app session or on demand.
+    } finally {
+      _inFlightDiskCaches.remove(pageNumber);
+    }
+  }
+
   /// Ensures [pageNumber]'s font is registered in Flutter's font engine,
   /// then preloads adjacent pages in the background.
   Future<bool> loadFontForPage(
@@ -72,8 +202,8 @@ class QCFFontService {
 
     final ok = await _loadSingleFont(pageNumber);
     if (ok && preloadNeighbors) {
-      // Warm 2 pages behind and 4 pages ahead in the background.
-      unawaited(preloadFonts(pageNumber - 2, pageNumber + 4));
+      // Warm 3 pages behind and 6 pages ahead into memory so swipes are instant.
+      unawaited(preloadFonts(pageNumber - 3, pageNumber + 6));
     }
     return ok;
   }
@@ -93,7 +223,7 @@ class QCFFontService {
   }
 
   Future<bool> _resolveAndRegisterFont(int pageNumber) async {
-    // 1. Try persistent on-disk cache first (instant & 100% offline on mobile/desktop).
+    // 1. Try persistent on-disk cache first (< 5 ms & 100% offline on mobile/desktop).
     Uint8List? bytes = await readCachedFontBytes(pageNumber);
 
     // 2. If not cached yet, fetch from CDN (with fallback) and persist to disk.
@@ -138,7 +268,7 @@ class QCFFontService {
     return null;
   }
 
-  /// Preload fonts for a range of pages in the background.
+  /// Preload fonts for a range of pages into memory in the background.
   Future<void> preloadFonts(int startPage, int endPage) async {
     final clampedStart = startPage.clamp(1, totalPages);
     final clampedEnd = endPage.clamp(1, totalPages);
@@ -155,7 +285,7 @@ class QCFFontService {
     return (_bundledPages.length + diskCount).clamp(0, totalPages);
   }
 
-  /// Downloads and caches all 604 Mushaf page fonts for full offline reading.
+  /// Downloads and caches all 604 Mushaf page fonts to disk for full offline reading.
   Future<bool> downloadAllFonts({
     void Function(int completed, int total)? onProgress,
     int concurrency = 6,
@@ -168,7 +298,9 @@ class QCFFontService {
       while (true) {
         final page = cursor++;
         if (page > totalPages) return;
-        final ok = await _loadSingleFont(page);
+        await _cacheFontToDiskOnly(page);
+        final ok = _bundledPages.contains(page) ||
+            (await readCachedFontBytes(page)) != null;
         if (!ok) {
           allOk = false;
         }
