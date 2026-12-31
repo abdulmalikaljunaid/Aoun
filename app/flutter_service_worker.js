@@ -1,14 +1,16 @@
-﻿'use strict';
+'use strict';
 const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 
-const RESOURCES = {"assets/AssetManifest.bin": "fa6cc721803bddcd6fcb3a92dda44ffc",
-"assets/AssetManifest.bin.json": "c861542c84b26e95f5da3a560dd08f9f",
+const RESOURCES = {"assets/AssetManifest.bin": "a9e3f6ea4a78e520b758396b396e83e0",
+"assets/AssetManifest.bin.json": "e529bf03fd9f62794e3c015184e0692f",
 "assets/assets/audio/adhan_cairo.mp3": "60a340997b6e03d43846e1437f5f5386",
 "assets/assets/audio/adhan_istanbul.mp3": "6f7e822be42028380156bea398fb0998",
 "assets/assets/audio/adhan_madina.mp3": "d509f53bae2bf1a451aeb7a7a0c20ab0",
 "assets/assets/audio/adhan_makkah.mp3": "1459f0784bf108a80ed694166ac7bdfd",
+"assets/assets/fonts/QCF2001.ttf": "1976c89381c194c1471cc057a32cb5dd",
+"assets/assets/fonts/QCF2002.ttf": "fa1b35ffd330f32e23e70a0731869a54",
 "assets/assets/fonts/UthmanicHafs_V20.ttf": "32397346c04c8b1dcc2476d9fccf05e4",
 "assets/assets/icons/achievements/century.svg": "7840f0bdf0929510b62c001b0b7fb3c0",
 "assets/assets/icons/achievements/community_leader.svg": "c4d66ec245db336738f7d670a170704e",
@@ -676,7 +678,7 @@ const RESOURCES = {"assets/AssetManifest.bin": "fa6cc721803bddcd6fcb3a92dda44ffc
 "assets/assets/quran_data_v2/page_603.json.gz": "03f5489dcec6c41726cb5bb306202a62",
 "assets/assets/quran_data_v2/page_604.json.gz": "64e6318203ecac8b29478241d049ad40",
 "assets/assets/tafsir_data/tafseerMouaser_v03.json.gz": "d89766b7c12e2ccf12afdc7ec046771c",
-"assets/FontManifest.json": "4e8eca931382bd762516d9792c8ec32d",
+"assets/FontManifest.json": "10b5f86752a42c72f8aca45b86063584",
 "assets/fonts/MaterialIcons-Regular.otf": "c90b39dba2d376685d90d273b0d44fdb",
 "assets/NOTICES": "91e9942186b172440a8fdc1faf4e324a",
 "assets/packages/cupertino_icons/assets/CupertinoIcons.ttf": "33b7d9392238c04c131b6ce224e13711",
@@ -696,18 +698,19 @@ const RESOURCES = {"assets/AssetManifest.bin": "fa6cc721803bddcd6fcb3a92dda44ffc
 "canvaskit/skwasm_heavy.js": "740d43a6b8240ef9e23eed8c48840da4",
 "canvaskit/skwasm_heavy.js.symbols": "0755b4fb399918388d71b59ad390b055",
 "canvaskit/skwasm_heavy.wasm": "b0be7910760d205ea4e011458df6ee01",
-"favicon.png": "5dcef449791fa27946b3d35ad8803796",
+"favicon.png": "2324685089c72936a9919dbdb2668272",
 "flutter.js": "24bc71911b75b5f8135c949e27a2984e",
-"flutter_bootstrap.js": "aef2d598fba33c5b88c1fe7e301147db",
-"icons/Icon-192.png": "ac9a721a12bbc803b44f645561ecb1e1",
-"icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
-"icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
-"icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "04b557f760ecbb68c1a9154aef51d5ba",
-"/": "04b557f760ecbb68c1a9154aef51d5ba",
-"main.dart.js": "d887578e6b6281352079395382e1018a",
-"manifest.json": "b3cae7cc64076673c0677cbc9044c91a",
-"version.json": "c2fd6a763b8ff6699f60a2b522d8f184"};
+"flutter_bootstrap.js": "3eebabe65575d90b6a125e7a4a03a956",
+"icons/apple-touch-icon.png": "081648ea7bff692a754d162dcdcdb0ec",
+"icons/Icon-192.png": "b36d82cdf616b67cdfaedec0d2051a96",
+"icons/Icon-512.png": "0b375895509677bc82ea812b95f4c491",
+"icons/Icon-maskable-192.png": "b36d82cdf616b67cdfaedec0d2051a96",
+"icons/Icon-maskable-512.png": "0b375895509677bc82ea812b95f4c491",
+"index.html": "498c0d61abaa63b56d1ec155fe70d975",
+"/": "498c0d61abaa63b56d1ec155fe70d975",
+"main.dart.js": "c6d480b595ff0ffc55295523995e685d",
+"manifest.json": "48d0c69da4bb2a185b93a262c2fa38d4",
+"version.json": "f31e088e199be406c167b6a24f8fc7a2"};
 // The application shell files that are downloaded before a service worker can
 // start.
 const CORE = ["main.dart.js",
