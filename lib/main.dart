@@ -79,7 +79,18 @@ void main() async {
   // router/splash run. This avoids the race where the splash would
   // navigate to /login while Supabase was still rehydrating the
   // session from secure storage.
-  await AuthBootstrapService.instance.awaitReady();
+  if (kIsWeb) {
+    await AuthBootstrapService.instance
+        .awaitReady()
+        .timeout(
+          const Duration(seconds: 2),
+          onTimeout: () => const AuthBootstrapResult(
+            status: AuthBootstrapStatus.unauthenticated,
+          ),
+        );
+  } else {
+    await AuthBootstrapService.instance.awaitReady();
+  }
 
   // Setup global error handlers
   _setupErrorHandlers();

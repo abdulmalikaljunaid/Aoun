@@ -257,9 +257,10 @@ class _MainNavState extends ConsumerState<MainNav> {
           ),
         ],
       ),
-      // Bottom Navigation Bar - simple show/hide without complex animations
+    // Bottom Navigation Bar - hidden only during fullscreen Mushaf reading;
+      // appears together with the top toolbar whenever the user taps the page.
       bottomNavigationBar:
-          isReading
+          (isReading && !ref.watch(showMushafUIProvider))
               ? null
               : SafeArea(
                 child: Container(

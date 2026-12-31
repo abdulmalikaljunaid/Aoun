@@ -82,8 +82,12 @@ class _MushafPageState extends ConsumerState<MushafPage>
   void didUpdateWidget(MushafPage oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.pageNumber != widget.pageNumber) {
+      _revealedCount = 0;
       _initFontState();
       _pageDataFuture = QCFPageService().loadPage(widget.pageNumber);
+    } else if (oldWidget.revealAll && !widget.revealAll) {
+      // Reset progressive reveal whenever the user toggles Hide Verses ON.
+      _revealedCount = 0;
     }
   }
 
@@ -175,8 +179,8 @@ class _MushafPageState extends ConsumerState<MushafPage>
   }
 
   void _handleWordTap(QCFWordPosition word, QCFPageData? pageData) {
-    // If in Wird Mode (Writing/Reading check)
-    if (widget.isWirdMode && !widget.revealAll) {
+    // When Hide Verses is active (!revealAll), tapping reveals the next verse.
+    if (!widget.revealAll) {
       if (pageData != null) {
         _revealNextVerse(pageData);
       }
@@ -382,7 +386,7 @@ class _MushafPageState extends ConsumerState<MushafPage>
                     // Otherwise, toggle UI.
 
                     bool hasHiddenContent = false;
-                    if (widget.isWirdMode && !widget.revealAll) {
+                    if (!widget.revealAll) {
                       // Check if last word on page is still hidden
                       final allWords =
                           pageData.lines.expand((l) => l.words).toList();
@@ -1299,14 +1303,10 @@ class _LineWidget extends StatelessWidget {
             style: textStyle,
             children:
                 line.words.map<InlineSpan>((word) {
-                  // Logic for Wird Mode visibility
-                  // Word is hidden if:
-                  // 1. Wird Mode is ON
-                  // 2. Reveal All is OFF
-                  // 3. Word ID is greater than currently revealed count
-                  // 4. AND it is NOT a verse marker (keep markers visible)
+                  // Word is hidden whenever Hide Verses is active (!revealAll),
+                  // word has not yet been progressively revealed, and it is not
+                  // a verse-end medallion.
                   final isHidden =
-                      isWirdMode &&
                       !revealAll &&
                       word.wordId > revealedCount &&
                       word.charType != 'end';
